@@ -578,9 +578,10 @@
                 <span class="material-symbols-outlined text-[16px] text-primary"
                   >schedule</span
                 >
-                <span class="text-[12px] font-semibold text-primary"
-                  >Submitted on 30 June 2026, 14:32</span
-                >
+                <span
+                  id="datetime"
+                  class="text-[12px] font-semibold text-primary"
+                ></span>
               </div>
               <!-- <div
                 class="flex items-center gap-2 bg-surface-container px-4 py-2 rounded-full"
@@ -713,82 +714,20 @@
           }
         });
 
-      // Vocation expand/collapse logic
-      const vocationToggle = document.getElementById("vocation-toggle");
-      if (vocationToggle) {
-        vocationToggle.addEventListener("click", function () {
-          this.classList.toggle("expanded");
-        });
+      function displayDate() {
+        const enteredAt = new Date();
+
+        const day = String(enteredAt.getDate()).padStart(2, "0");
+        const month = enteredAt.toLocaleString("en-US", { month: "short" });
+        const year = enteredAt.getFullYear();
+        const hours = String(enteredAt.getHours()).padStart(2, "0");
+        const minutes = String(enteredAt.getMinutes()).padStart(2, "0");
+
+        const formatted = `Submitted on ${day} ${month} ${year}, ${hours}:${minutes}`;
+        document.getElementById("datetime").textContent = formatted;
       }
 
-      // Banner Elements
-      const bannerServiceType = document.getElementById("banner-service-type");
-      const bannerRank = document.getElementById("banner-rank");
-      const bannerUnit = document.getElementById("banner-unit");
-      const bannerVocation = document.getElementById("banner-vocation");
-      const bannerServiceTag = document.getElementById("banner-service-tag");
-
-      // Overview Card Elements
-      const overviewLabel1 = document.getElementById("overview-label-1");
-      const overviewLabel2 = document.getElementById("overview-label-2");
-      const overviewServiceType = document.getElementById(
-        "overview-service-type",
-      );
-      const overviewRank = document.getElementById("overview-rank");
-      const overviewUnitService = document.getElementById(
-        "overview-unit-service",
-      );
-      const overviewVocation = document.getElementById("overview-vocation");
-      const overviewBadge = document.getElementById("overview-badge");
-
-      const bannerRecords = {
-        record1: {
-          type: "NSman",
-          rank: "CPT",
-          unit: "3 SIR",
-          vocation: "Infantry Specialist",
-          service: "Army",
-          isCurrent: true,
-          tagClass: "bg-secondary", // army green
-        },
-        record2: {
-          type: "DXO",
-          rank: "ME2",
-          unit: "RSS Supreme",
-          vocation: "Naval Safety Officer",
-          service: "Navy",
-          isCurrent: false,
-          tagClass: "bg-[#002B5C]", // navy blue
-        },
-        record3: {
-          type: "-",
-          rank: "-",
-          unit: "-",
-          vocation: "-",
-          service: "-",
-          isCurrent: false,
-          tagClass: "",
-        },
-      };
-
-      function toggleInactiveRecords() {
-        const btn = document.getElementById("toggleRecordsBtn");
-        const inactiveRows = document.querySelectorAll(".inactive-row");
-
-        // Track current state based on button text
-        const isHidden = btn.textContent.trim() === "Load More Records";
-
-        inactiveRows.forEach((row) => {
-          if (isHidden) {
-            row.classList.remove("hidden");
-          } else {
-            row.classList.add("hidden");
-          }
-        });
-
-        // Toggle the button text label
-        btn.textContent = isHidden ? "Hide Records" : "Load More Records";
-      }
+      displayDate();
     </script>
   </body>
 </html>
