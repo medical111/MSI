@@ -988,61 +988,14 @@
         }
       }
 
-      function handlePulheemsInput(input) {
-        if (input.value !== "") {
-          const firstDigit = input.value.toString().charAt(0);
-
-          input.value = ["1", "2", "3", "4", "5"].includes(firstDigit)
-            ? firstDigit
-            : "";
-
-          if (input.value !== "") {
-            const inputs = Array.from(document.querySelectorAll(".pul-input"));
-            const currentIndex = inputs.indexOf(input);
-            if (currentIndex < inputs.length - 1) {
-              inputs[currentIndex + 1].focus();
-            }
-          }
-        }
-      }
-
-      function handlePESTempDuration(value) {
-        const durationContainer = document.getElementById(
-          "pes-temp-duration-input-container",
-        );
-        if (value === "Temporary") {
-          durationContainer.classList.remove("hidden");
-        } else {
-          durationContainer.classList.add("hidden");
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        checkDisposition();
-
-        document.querySelectorAll(".mcs-input").forEach((input) => {
-          input.addEventListener("input", checkDisposition);
-        });
-
-        const validitySelect = document.getElementById("mcs-validity-select");
-        if (validitySelect) {
-          validitySelect.addEventListener("change", checkDisposition);
-        }
-
-        const durationInput = document.getElementById(
-          "mcs-temp-validity-duration",
-        );
-        if (durationInput) {
-          durationInput.addEventListener("input", checkDisposition);
-        }
-      });
+      const UNIT_TO_DAYS = {
+        days: 1,
+        weeks: 7,
+        months: 30,
+      };
 
       function handleMCSInput(input) {
         let val = input.value.trim();
-        if (val === "") {
-          checkDisposition();
-          return;
-        }
 
         let num = parseInt(val, 10);
 
@@ -1068,124 +1021,129 @@
             inputs[currentIndex + 1].focus();
           }
         }
-
-        checkDisposition();
       }
 
-      function handleMCSTempDuration(value) {
-        const durationContainer = document.getElementById(
-          "mcs-temp-duration-input-container",
-        );
-        // if (value === "D1") {
-        //   durationContainer.classList.remove("hidden");
-        // } else {
-        //   durationContainer.classList.add("hidden");
-        // }
-        if (value === "Temporary") {
-          durationContainer.classList.remove("hidden");
-        } else {
-          durationContainer.classList.add("hidden");
+      function formatUnitLabel(unit, count) {
+        const baseUnit = unit
+          .replace(/\(s\)$/i, "")
+          .trim()
+          .toLowerCase();
+        const isSingular = count === 1;
+
+        if (baseUnit === "day") return isSingular ? "day" : "days";
+        if (baseUnit === "week") return isSingular ? "week" : "weeks";
+        if (baseUnit === "month") return isSingular ? "month" : "months";
+
+        return unit;
+      }
+
+      function readDurationEntry(durationBox) {
+        if (!durationBox) {
+          return { count: 0, unit: "Month(s)", days: 0 };
         }
+
+        const numberInput = durationBox.querySelector('input[type="number"]');
+        const unitInput = durationBox.querySelector(".select-value");
+
+        const rawNum = parseFloat(numberInput?.value ?? "");
+        const count = Number.isNaN(rawNum) || rawNum < 0 ? 0 : rawNum;
+        const unit = unitInput?.value || "Month(s)";
+        const multiplier = UNIT_TO_DAYS[unit] ?? 1;
+
+        return {
+          count,
+          unit,
+          days: count * multiplier,
+        };
       }
 
-      function checkDisposition() {
-        const badgeContainer = document.getElementById("disposition-badge");
-        const mcsInputs = Array.from(document.querySelectorAll(".mcs-input"));
-        const validitySelect = document.getElementById("mcs-validity-select");
-        const durationInput = document.getElementById(
-          "mcs-temp-validity-duration",
-        );
+      function updateMCSValidity() {
+        const selects = document.querySelectorAll(".mcs-domain-validity");
+        const finalResultEl = document.getElementById("final-mcs-validity");
 
-        if (!badgeContainer) return;
+        if (!finalResultEl || selects.length === 0) return;
 
-        // Check if all score inputs are filled
-        const allMCSFilled =
-          mcsInputs.length > 0 &&
-          mcsInputs.every((input) => input.value.trim() !== "");
+        let hasTemp = false;
+        let maxDays = -1;
+        let bestCount = 0;
+        let bestUnit = "Month(s)";
 
-        // Check Validity completeness
-        let validityFilled = false;
-        let durationMonths = null;
+        selects.forEach((selectEl) => {
+          const container =
+            selectEl.closest("td, tr") ||
+            selectEl.closest(".flex-col") ||
+            document;
+          const durationBox = container.querySelector(
+            ".mcs-temp-domain-duration",
+          );
+          const isTemp = selectEl.value === "Temporary";
 
-        if (validitySelect && validitySelect.value !== "") {
-          if (validitySelect.value === "Temporary") {
-            const durVal = durationInput ? durationInput.value.trim() : "";
-            if (durVal !== "") {
-              durationMonths = parseInt(durVal, 10);
-              validityFilled = !isNaN(durationMonths) && durationMonths > 0;
-            }
-          } else {
-            validityFilled = true;
+          if (durationBox) {
+            durationBox.classList.toggle("hidden", !isTemp);
+            durationBox.classList.toggle("flex", isTemp);
           }
-        }
 
-        const isFormComplete = allMCSFilled && validityFilled;
+          if (isTemp) {
+            hasTemp = true;
+            const entry = readDurationEntry(durationBox);
 
-        // 1. Incomplete State: Missing required fields
-        if (!isFormComplete) {
-          badgeContainer.innerHTML = `
-            <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-slate-200 text-slate-700 w-fit inline-block">
-              INCOMPLETE
-            </span>
-          `;
-          return;
-        }
+            if (entry.days > maxDays) {
+              maxDays = entry.days;
+              bestCount = entry.count;
+              bestUnit = entry.unit;
+            }
+          }
+        });
 
-        // Parse scores to integers
-        const scores = mcsInputs.map((input) =>
-          parseInt(input.value.trim(), 10),
-        );
-
-        // 2. Unfit State: Any score is 10
-        if (scores.includes(10)) {
-          badgeContainer.innerHTML = `
-            <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-error-container text-on-error-container w-fit inline-block">
-              UNFIT
-            </span>
-          `;
-          return;
-        }
-
-        const hasZeroScore = scores.includes(0);
-        const isTemporary = validitySelect.value === "Temporary";
-
-        // 3. Score contains 0 + Temporary Validity (< 12 Months)
-        if (hasZeroScore && isTemporary && durationMonths < 12) {
-          badgeContainer.innerHTML = `
-            <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-surface-variant text-primary w-fit inline-block">
-              D[0]
-            </span>
-          `;
-          return;
-        }
-
-        // 4. Score contains 0 + Temporary Validity (≥ 12 Months)
-        if (hasZeroScore && isTemporary && durationMonths >= 12) {
-          badgeContainer.innerHTML = `
-            <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-surface-variant text-primary w-fit inline-block">
-              D1[${durationMonths}]
-            </span>
-          `;
-          return;
-        }
-
-        // 5. No 0s + Temporary Validity
-        if (!hasZeroScore && isTemporary) {
-          badgeContainer.innerHTML = `
-            <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-secondary-container text-on-secondary-container w-fit inline-block">
-              FIT (Temp)
-            </span>
-          `;
-          return;
-        }
-
-        // 6. Default: No 0s + Permanent Validity
-        badgeContainer.innerHTML = `
-          <span class="text-body-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-secondary-container text-on-secondary-container w-fit inline-block">
-            FIT
-          </span>
-        `;
+        const finalStatus = hasTemp ? "Temporary" : "Permanent";
+        finalResultEl.textContent = hasTemp
+          ? `${finalStatus} (${bestCount} ${formatUnitLabel(bestUnit, bestCount)})`
+          : finalStatus;
       }
+
+      document.addEventListener("input", (event) => {
+        if (
+          event.target.matches('.mcs-temp-domain-duration input[type="number"]')
+        ) {
+          updateMCSValidity();
+        }
+      });
+
+      document.addEventListener("change", (event) => {
+        if (
+          event.target.matches(
+            ".mcs-domain-validity, .mcs-temp-domain-duration .select-value",
+          )
+        ) {
+          updateMCSValidity();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        const optionItem = event.target.closest(
+          ".mcs-temp-domain-duration .option-item",
+        );
+        if (!optionItem) return;
+
+        const customSelect = optionItem.closest(".custom-select");
+        const hiddenInput = customSelect?.querySelector(".select-value");
+        const labelEl = customSelect?.querySelector(".selected-text .truncate");
+        const value =
+          optionItem.dataset.value ||
+          optionItem.querySelector("span")?.textContent?.trim() ||
+          optionItem.textContent.trim();
+
+        if (hiddenInput) {
+          hiddenInput.value = value;
+        }
+        if (labelEl) {
+          labelEl.textContent = value;
+        }
+
+        updateMCSValidity();
+      });
+
+      document.addEventListener("DOMContentLoaded", updateMCSValidity);
     </script>
     <script>
       var SCREENS = ["msi", "ffi-create", "ffi-ha", "ffi-validity"];
@@ -1596,6 +1554,7 @@
           fetchDataBtnText.textContent = "Fetching";
 
           submitBtn.classList.add(
+            "cursor-not-allowed",
             "pointer-events-none",
             "cursor-default",
             "opacity-50",
@@ -1828,10 +1787,10 @@
                       <table id="mcs-table" class="w-full text-left border-collapse min-w-max">
                         <thead>
                           <tr
-                            class="border-b border-outline-variant bg-surface-container-low text-xs text-on-surface-variant font-medium"
+                            class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
                           >
                             <th
-                              class="py-3 px-4 uppercase tracking-wider whitespace-nowrap"
+                              class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
                             >
                               Newly Proposed Problem
                             </th>
@@ -1889,7 +1848,7 @@
                         </thead>
                         <tbody
                           id="recommended-mcs-grading-section"
-                          class="divide-y divide-outline-variant/30 text-sm text-on-surface"
+                          class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
                         >
                           <tr
                             class="hover:bg-surface-container-hover/50 transition-colors"
@@ -1901,7 +1860,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_CR}
@@ -1912,7 +1871,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_N}
@@ -1923,7 +1882,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_P}
@@ -1934,7 +1893,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_A}
@@ -1945,7 +1904,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_U}
@@ -1956,7 +1915,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_L}
@@ -1967,7 +1926,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_H}
@@ -1978,7 +1937,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_V}
@@ -1989,7 +1948,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_C}
@@ -2000,7 +1959,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_backpain_S}
@@ -2018,7 +1977,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_CR}
@@ -2029,7 +1988,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_N}
@@ -2040,7 +1999,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_P}
@@ -2051,7 +2010,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_A}
@@ -2062,7 +2021,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_U}
@@ -2073,7 +2032,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_L}
@@ -2084,7 +2043,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_H}
@@ -2095,7 +2054,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_V}
@@ -2106,7 +2065,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_C}
@@ -2117,7 +2076,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_asthma_S}
@@ -2126,10 +2085,10 @@
                             </td>
                           </tr>
                           <tr
-                            class="border-b border-outline-variant bg-surface-container-low text-xs text-on-surface-variant font-medium"
+                            class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
                           >
                             <th
-                              class="py-3 px-4 uppercase tracking-wider whitespace-nowrap"
+                              class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
                               colspan="11"
                             >
                               Past Approved Problem
@@ -2145,7 +2104,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_CR}
@@ -2156,7 +2115,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_N}
@@ -2167,7 +2126,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_P}
@@ -2178,7 +2137,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_A}
@@ -2189,7 +2148,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_U}
@@ -2200,7 +2159,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_L}
@@ -2211,7 +2170,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_H}
@@ -2222,7 +2181,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_V}
@@ -2233,7 +2192,7 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_C}
@@ -2244,12 +2203,699 @@
                               class="py-3.5 px-4 text-on-surface-variant"
                             >
                               <input
-                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
+                                class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none p-0"
                                 type="text"
                                 oninput="handleMCSInput(this)"
                                 value=${data.mcs_depression_S}
                                 disabled
                               />
+                            </td>
+                          </tr>
+                          <tr
+                            class="hover:bg-surface-container-hover/50 transition-colors bg-slate-50"
+                          >
+                            <td class="py-3.5 px-4 font-medium whitespace-nowrap border-t-2">
+                              Validity
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent">Permanent</option>
+                                  <option value="Temporary" selected>Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-on-surface-variant border-t-2 align-top w-28">
+                              <div class="flex flex-col gap-1.5 w-28">
+                                <select class="mcs-domain-validity w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-body-sm text-slate-800 focus:border-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                                  <option value="Permanent" selected>Permanent</option>
+                                  <option value="Temporary">Temporary</option>
+                                </select>
+                                <div class="hidden mcs-temp-domain-duration">
+                                  <div class="flex flex-col gap-1.5 w-full">
+                                    <input
+                                      class="rounded border-outline-variant text-body-sm text-center py-1.5 px-2 w-full [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                      type="number"
+                                      min="0"
+                                    />
+                                    <div class="custom-select relative w-full">
+                                      <button
+                                        type="button"
+                                        class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-sm bg-white appearance-none w-full flex items-center justify-between px-2 py-1.5 text-left"
+                                        aria-haspopup="listbox"
+                                        aria-expanded="false"
+                                      >
+                                        <span class="selected-text flex items-center gap-1 truncate min-w-0 pr-0.5">
+                                          <span class="truncate">Month(s)</span>
+                                        </span>
+                                        <svg
+                                          class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0"
+                                          viewBox="0 0 20 20"
+                                          fill="currentColor"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                            clip-rule="evenodd"
+                                          />
+                                        </svg>
+                                      </button>
+                                      <input
+                                        type="hidden"
+                                        class="select-value"
+                                        value="Month(s)"
+                                      />
+                                      <ul
+                                        class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-sm"
+                                        role="listbox"
+                                      >
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Month(s)"
+                                        >
+                                          <span class="text-gray-900">Month(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Week(s)"
+                                        >
+                                          <span class="text-gray-900">Week(s)</span>
+                                        </li>
+                                        <li
+                                          class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100"
+                                          data-value="Day(s)"
+                                        >
+                                          <span class="text-gray-900">Day(s)</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             </td>
                           </tr>
                         </tbody>
@@ -2267,7 +2913,7 @@
                         >
                           <thead>
                             <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-xs text-on-surface-variant font-medium"
+                              class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
                             >
                               <th
                                 class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
@@ -2322,7 +2968,7 @@
                             </tr>
                           </thead>
                           <tbody
-                            class="divide-y divide-outline-variant/30 text-sm text-on-surface"
+                            class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
                           >
                             <tr
                               class="hover:bg-surface-container-hover/50 transition-colors"
@@ -2331,7 +2977,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2341,7 +2987,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2351,7 +2997,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2361,7 +3007,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2371,7 +3017,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2381,7 +3027,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2391,7 +3037,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2401,7 +3047,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2411,7 +3057,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2421,7 +3067,7 @@
                                 class="py-3 px-4 text-on-surface-variant text-center"
                               >
                                 <input
-                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
+                                  class="score-input mcs-input h-10 w-10 rounded-lg border-none text-body-sm [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none bg-transparent p-0 text-center"
                                   type="text"
                                   oninput="handleMCSInput(this)"
                                   disabled
@@ -2433,7 +3079,6 @@
                       </div>
                     </div>
                   </div>
-                  
                 </div>
                 <div class="flex flex-col space-y-2 relative">
                   <div class="grid grid-cols-2 gap-6">
@@ -2493,55 +3138,16 @@
                       <label
                         class="block font-label-caps text-slate-600 uppercase tracking-widest text-body-sm"
                         ><span class="text-error"
-                          ><font color="#475569">Validity </font>*</span
+                          ><font color="#475569"
+                            >Final Validity
+                          </font></span
                         ></label
                       >
-                      <div id="mcs-validity-select" class="custom-select relative w-full">
-                        <button
-                          type="button"
-                          class="select-trigger score-input pul-input border border-outline-variant rounded-lg focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-body-md bg-white appearance-none w-full flex items-center justify-between px-3 py-2 text-left"
-                          aria-haspopup="listbox"
-                          aria-expanded="false"
-                        >
-                          <span class="selected-text text-gray-500 flex items-center gap-1.5 truncate min-w-0 pr-1">
-                            <span class="truncate">Select...</span>
-                          </span>
-                          <svg class="h-4 w-4 text-gray-400 pointer-events-none flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                          </svg>
-                        </button>
-                        <input 
-                          type="hidden" 
-                          id="approved-select" 
-                          name="approved_select" 
-                          class="select-value" 
-                          value="" 
-                          onchange="handleMCSTempDuration(this.value)" 
-                        />
-                        <ul class="select-options hidden fixed z-[9999] max-h-60 w-max max-w-[90vw] overflow-auto rounded-lg border border-outline-variant bg-white p-1 shadow-lg text-body-md" role="listbox">
-                          <li class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100" data-value="Permanent">
-                            <span class="text-gray-900">Permanent</span>
-                          </li>
-                          <li class="option-item flex cursor-pointer items-center justify-between rounded-md px-3 py-2 hover:bg-gray-100" data-value="Temporary">
-                            <span class="text-gray-900">Temporary</span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div
-                        class="mt-2 hidden"
-                        id="mcs-temp-duration-input-container"
-                      >
-                        <div class="flex items-center gap-2">
-                          <input
-                            class="score-input form-input rounded border-outline-variant text-body-md text-center py-1.5 w-16 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                            id="mcs-temp-validity-duration"
-                            type="number"
-                          />
-                          <span
-                            class="text-[10px] font-bold text-on-surface-variant uppercase"
-                            >months</span
-                          >
-                        </div>
+                      <div class="py-2">
+                        <p
+                          id="final-mcs-validity"
+                          class="text-body-sm text-gray-900"
+                        ></p>
                       </div>
                     </div>
                   </div>
@@ -2775,11 +3381,13 @@
             </div>
             `;
             submitBtn.classList.remove(
+              "cursor-not-allowed",
               "pointer-events-none",
               "cursor-default",
               "opacity-50",
             );
             calculateMCSMax();
+            updateMCSValidity();
             handleTempDispostion();
           } catch (error) {
             // excusesSection.innerHTML = `
@@ -2927,8 +3535,10 @@
 
           // Process MCS scores (Columns 1 to 10)
           for (let i = 0; i < mcsCount; i++) {
-            const input = cells[i + 1]
-              ? cells[i + 1].querySelector("input")
+            const cell = cells[i + 1];
+            // Ignore duration inputs inside .mcs-temp-domain-duration
+            const input = cell
+              ? cell.querySelector("input:not(.mcs-temp-domain-duration input)")
               : null;
 
             if (input) {
@@ -2955,10 +3565,8 @@
           outputInputs.forEach((input, i) => {
             if (i < mcsCount) {
               if (maxMCS[i] !== null) {
-                // If numbers exist, show the maximum number
                 input.value = maxMCS[i];
               } else if (hasDash[i]) {
-                // If no numbers exist but a '-' was checked, show '1'
                 input.value = "1";
               } else {
                 input.value = "";
