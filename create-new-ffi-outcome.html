@@ -741,435 +741,20 @@
             </div>
           </div>
           <!-- DROPDOWN PATIENT BANNER  -->
-
-          <section
+          <div
             class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
-            id="ffi-info-section"
           >
             <div
-              class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
+              class="flex justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
             >
               <h2
                 class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
               >
                 <span class="material-symbols-outlined text-[28px] leading-none"
-                  >quick_reference_all</span
+                  >edit_document</span
                 >
-                FFI Selection
+                Create FFI Outcome
               </h2>
-            </div>
-            <div class="flex flex-col gap-8 p-6">
-              <!-- Information Subsection -->
-              <div id="ffi-selection-subsection">
-                <div class="flex flex-col gap-4 px-6">
-                  <div class="flex items-center">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >FFI Type</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >Overseas</span
-                      >
-                    </div>
-                  </div>
-                  <div class="flex items-center">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >Category</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >Category B</span
-                      >
-                    </div>
-                  </div>
-                  <div class="flex items-center">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >Sub Category</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >Military Freefall / Tandem Jumps</span
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <!-- Current and Historical FFI Outcome -->
-          <section
-            class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
-            id="current-history-section"
-          >
-            <div
-              class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
-            >
-              <h2
-                class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[28px] leading-none"
-                  >clinical_notes</span
-                >
-                Current and Historical FFI Outcome
-              </h2>
-            </div>
-
-            <div class="flex flex-col gap-8 p-6">
-              <div class="overflow-x-auto">
-                <div
-                  class="bg-surface-container-low px-4 py-2 border-b border-outline-variant mb-4 rounded-t"
-                >
-                  <h3
-                    class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                  >
-                    Active
-                  </h3>
-                </div>
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr
-                      class="border-b border-outline-variant bg-surface-container-lowest"
-                    >
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        FFI Issue Date
-                      </th>
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        FFI Expiry Date
-                      </th>
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        FFI Type
-                      </th>
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        Outcome
-                      </th>
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        Status
-                      </th>
-                      <th
-                        class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        Action
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody class="font-body-sm text-body-sm text-on-surface">
-                    <!-- Active Row 1 -->
-                    <tr class="border-b border-surface-container/50">
-                      <td class="py-4 px-4">
-                        <span class="">15 May 2024</span>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span class="">15 May 2029</span>
-                      </td>
-                      <td class="py-4 px-4">Cat B - Military Freefall</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider bg-error-container text-error"
-                          >Pending</span
-                        >
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                          >Active</span
-                        >
-                      </td>
-                      <td class="py-4 text-right px-4">
-                        <div class="flex gap-3">
-                          <a
-                            class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                            href="#"
-                            >Expand</a
-                          >
-                        </div>
-                      </td>
-                    </tr>
-
-                    <!-- Active Row 2 -->
-                    <tr class="border-b border-surface-container/50">
-                      <td class="py-4 px-4">
-                        <span class="">14 Jan 2024</span>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span class="">14 Jan 2028</span>
-                        <span
-                          class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mt-1 w-fit block"
-                          >Expiring</span
-                        >
-                      </td>
-                      <td class="py-4 px-4">Cat A - OCS / SCS</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                          >Fit</span
-                        >
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                          >Active</span
-                        >
-                      </td>
-                      <td class="py-4 text-right px-4">
-                        <div class="flex gap-3">
-                          <a
-                            class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                            href="#"
-                            >Expand</a
-                          >
-                        </div>
-                      </td>
-                    </tr>
-
-                    <!-- Active Row 3 (Collapsible Details) -->
-                    <tr class="border-b border-surface-container/50">
-                      <td class="py-4 px-4">
-                        <span class="">12 Oct 2023</span>
-                      </td>
-                      <td class="py-4 px-4">
-                        <span class="">12 Oct 2028</span>
-                      </td>
-                      <td class="py-4 px-4">Cat A - OCS / SCS</td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                          >Waiver granted</span
-                        >
-                      </td>
-                      <td class="py-4 px-4">
-                        <span
-                          class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                          >Active</span
-                        >
-                      </td>
-                      <td class="py-4 text-right px-4">
-                        <div class="flex gap-3">
-                          <a
-                            class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                            href="#"
-                            onclick="
-                              const detailRow =
-                                this.closest('tr').nextElementSibling;
-                              const isHidden =
-                                detailRow.classList.toggle('hidden');
-                              this.textContent = isHidden
-                                ? 'Expand'
-                                : 'Collapse';
-                            "
-                            >Collapse</a
-                          >
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="border-b border-surface-container/50">
-                      <td class="pt-6" colspan="6">
-                        <div
-                          class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 mx-2 shadow-sm"
-                        >
-                          <div
-                            class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6"
-                          >
-                            <div class="flex flex-col gap-1">
-                              <span
-                                class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
-                                >NGEMR FFI Note ID</span
-                              ><span
-                                class="font-semibold text-on-surface"
-                                style="font-weight: normal"
-                                >#01</span
-                              >
-                            </div>
-                            <div class="flex flex-col gap-1">
-                              <span
-                                class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
-                                >Last Updated By</span
-                              ><span
-                                class="font-semibold text-on-surface"
-                                style="font-weight: normal"
-                                >Dr. A. Chen</span
-                              >
-                            </div>
-                            <div class="flex flex-col gap-1">
-                              <span
-                                class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
-                                >Higher Authority</span
-                              ><span
-                                class="font-semibold text-on-surface"
-                                style="font-weight: normal"
-                                >CARMO</span
-                              >
-                            </div>
-                            <div class="flex flex-col gap-1">
-                              <span
-                                class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
-                                >Submitting Medical Centre</span
-                              ><span
-                                class="font-semibold text-on-surface"
-                                style="font-weight: normal"
-                                >Nee Soon Medical Centre</span
-                              >
-                            </div>
-                          </div>
-                          <div class="pt-6 border-t border-surface-container">
-                            <span
-                              class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest block mb-2"
-                              >Remarks</span
-                            >
-                            <p
-                              class="text-body-sm text-on-surface leading-relaxed"
-                            >
-                              Clinical review completed. Patient fit for
-                              deployment with minor conditions.
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div id="history-subsection">
-                <div
-                  class="bg-surface-container-low px-4 py-2 border-b border-outline-variant mb-4 rounded-t flex justify-between items-center cursor-pointer hover:bg-surface-container transition-colors"
-                  id="history-toggle-header"
-                  onclick="
-                    const content = document.getElementById(
-                      'history-table-container',
-                    );
-                    const icon = document.getElementById('history-chevron');
-                    content.classList.toggle('hidden');
-                    icon.style.transform = content.classList.contains('hidden')
-                      ? 'rotate(0deg)'
-                      : 'rotate(180deg)';
-                  "
-                >
-                  <h3
-                    class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                  >
-                    Inactive
-                  </h3>
-                  <span
-                    class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200"
-                    id="history-chevron"
-                    style="transform: rotate(0deg)"
-                    >expand_more</span
-                  >
-                </div>
-                <div class="p-0 hidden" id="history-table-container">
-                  <table class="w-full text-left border-collapse">
-                    <thead>
-                      <tr
-                        class="border-b border-outline-variant bg-surface-container-lowest"
-                      >
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          FFI Issue Date
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          FFI Expiry Date
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          FFI Type
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Outcome
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Status
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Action
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody class="font-body-sm text-body-sm text-on-surface">
-                      <!-- INACTIVE ROW -->
-                      <tr
-                        class="inactive-row border-b border-surface-container/50"
-                      >
-                        <td class="py-4 px-4">
-                          <span class="">10 Jan 2021</span>
-                        </td>
-                        <td class="py-4 px-4">
-                          <span class="">10 Jan 2023</span>
-                        </td>
-                        <td class="py-4 px-4">Cat A - OCS / SCS</td>
-                        <td class="py-4 px-4">
-                          <span
-                            class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider text-on-surface-variant"
-                            >Unfit</span
-                          >
-                        </td>
-                        <td class="py-4 px-4">
-                          <span
-                            class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
-                            >Inactive</span
-                          >
-                        </td>
-                        <td class="py-4 text-right px-4">
-                          <div class="flex gap-3">
-                            <a
-                              class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                              href="#"
-                              >Expand</a
-                            >
-                          </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section
-            class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
-          >
-            <div
-              class="flex justify-between py-4 px-6 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
-            >
-              <h2
-                class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[28px] leading-none"
-                  >psychology</span
-                >
-                Clinical Decision Support Recommendation
-              </h2>
-              <!-- Fetch Button Component -->
               <button
                 id="fetchDataBtn"
                 type="button"
@@ -1177,7 +762,7 @@
               >
                 <!-- Fetch Icon (Rotates when loading) -->
                 <svg
-                  id="fetchIcon"
+                  id="fetchDataIcon"
                   class="w-4 h-4 text-white transition-transform duration-300"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -1191,305 +776,482 @@
                     d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"
                   />
                 </svg>
-
-                <span id="fetchDataBtnText">Fetch Data</span>
+                <span id="fetchDataBtnText">Fetch</span>
               </button>
             </div>
-            <div class="flex flex-col p-6">
-              <!-- CDS Section -->
-              <div id="cdsContainer">
+            <div class="flex flex-col p-6 space-y-6">
+              <section
+                class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
+                id="ffi-info-section"
+              >
                 <div
-                  class="border rounded-lg p-6 relative shadow-sm bg-gray-50 border-outline-variant"
+                  class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
                 >
-                  <div>
-                    <p class="text-sm font-bold uppercase tracking-widest mb-3">
-                      Medical Requirements for Military Freefall / Tandem Jumps:
-                    </p>
-                    <div class="flex flex-col gap-4">
-                      <div>
-                        <span
-                          class="text-xs font-semibold uppercase leading-none"
-                          >Based on External Evaluation Criteria</span
-                        >
-                        <div class="grid grid-cols-1 gap-4">
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                  <h2
+                    class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[28px] leading-none"
+                      >quick_reference_all</span
+                    >
+                    FFI Selection
+                  </h2>
+                </div>
+                <div class="flex flex-col gap-8 p-6">
+                  <!-- Information Subsection -->
+                  <div id="ffi-selection-subsection">
+                    <div class="flex flex-col gap-4 px-6">
+                      <div class="flex items-center">
+                        <div class="w-1/3">
+                          <span
+                            class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >FFI Type</span
                           >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <span
-                                class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                >BMI</span
-                              >
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                        </div>
+                        <div class="w-2/3">
+                          <span
+                            class="font-data-tabular text-data-tabular text-on-surface"
+                            >No records found. Fetch to get information.</span
                           >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <span
-                                class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                >Blood Pressure</span
-                              >
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <span
-                                class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                >Heart Rate</span
-                              >
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <span
-                                class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                >HSP</span
-                              >
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
                         </div>
                       </div>
-                      <div>
-                        <span
-                          class="text-xs font-semibold uppercase leading-none"
-                          >Based on SAF Evaluation Criteria</span
-                        >
-                        <div class="grid grid-cols-1 gap-4">
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                      <div class="flex items-center">
+                        <div class="w-1/3">
+                          <span
+                            class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >Category</span
                           >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >Height</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: Minimum 157 cm</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                        </div>
+                        <div class="w-2/3">
+                          <span
+                            class="font-data-tabular text-data-tabular text-on-surface"
+                            >No records found. Fetch to get information.</span
                           >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >Weight</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: Minimum 54 kg</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >Best Corrected Visual Acuity</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: At least 6/12</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >PES</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: Minimum B1</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >Upper Limb Strength</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: Able to pull > 30 lbs with either
-                                  hand in any direction</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                          >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >CXR</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >Required: Normal results with a minimum of 3
-                                  months' validity remaining</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                              <span
-                                class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                                >Not evaluated yet</span
-                              >
-                            </div>
-                          </div>
                         </div>
                       </div>
-                      <div>
-                        <span
-                          class="text-xs font-semibold uppercase leading-none"
-                          >Evaluation for Free-Text Field</span
-                        >
-                        <div class="grid grid-cols-1 gap-4">
-                          <div
-                            class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                      <div class="flex items-center">
+                        <div class="w-1/3">
+                          <span
+                            class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >Sub Category</span
                           >
-                            <span class="material-symbols-outlined text-[20px]"
-                              >help</span
-                            >
-                            <div class="flex justify-between w-full">
-                              <div class="flex flex-col">
-                                <span
-                                  class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                                  >Cardiovascular and Respiratory Systems</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-500 leading-relaxed"
-                                  >What to check: Evaluate the patient's vital
-                                  signs and ECG</span
-                                >
-                                <span
-                                  class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                                  >Actual: -</span
-                                >
-                              </div>
-                            </div>
-                          </div>
+                        </div>
+                        <div class="w-2/3">
+                          <span
+                            class="font-data-tabular text-data-tabular text-on-surface"
+                            >No records found. Fetch to get information.</span
+                          >
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </section>
+              <!-- Current and Historical FFI Outcome -->
+              <section
+                class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
+                id="current-history-section"
+              >
+                <div
+                  class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
+                >
+                  <h2
+                    class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[28px] leading-none"
+                      >clinical_notes</span
+                    >
+                    Current and Historical FFI Outcome
+                  </h2>
+                </div>
+
+                <div class="flex flex-col gap-8 p-6">
+                  <div class="overflow-x-auto">
+                    <div
+                      class="bg-surface-container-low px-4 py-2 border-b border-outline-variant mb-4 rounded-t"
+                    >
+                      <h3
+                        class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
+                      >
+                        Active
+                      </h3>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr
+                          class="border-b border-outline-variant bg-surface-container-lowest"
+                        >
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            FFI Issue Date
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            FFI Expiry Date
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            FFI Type
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            Outcome
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            Status
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                          >
+                            Action
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody class="font-body-sm text-body-sm text-on-surface">
+                        <!-- Active Row 1 -->
+                        <tr class="border-b border-surface-container/50">
+                          <td class="py-4 px-4">
+                            <span class="">15 May 2024</span>
+                          </td>
+                          <td class="py-4 px-4">
+                            <span class="">15 May 2029</span>
+                          </td>
+                          <td class="py-4 px-4">Cat B - Military Freefall</td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider bg-error-container text-error"
+                              >Pending</span
+                            >
+                          </td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                              >Active</span
+                            >
+                          </td>
+                          <td class="py-4 text-right px-4">
+                            <div class="flex gap-3">
+                              <a
+                                class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                                href="#"
+                                >Expand</a
+                              >
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- Active Row 2 -->
+                        <tr class="border-b border-surface-container/50">
+                          <td class="py-4 px-4">
+                            <span class="">14 Jan 2024</span>
+                          </td>
+                          <td class="py-4 px-4">
+                            <span class="">14 Jan 2028</span>
+                            <span
+                              class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mt-1 w-fit block"
+                              >Expiring</span
+                            >
+                          </td>
+                          <td class="py-4 px-4">Cat A - OCS / SCS</td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                              >Fit</span
+                            >
+                          </td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                              >Active</span
+                            >
+                          </td>
+                          <td class="py-4 text-right px-4">
+                            <div class="flex gap-3">
+                              <a
+                                class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                                href="#"
+                                >Expand</a
+                              >
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- Active Row 3 (Collapsible Details) -->
+                        <tr class="border-b border-surface-container/50">
+                          <td class="py-4 px-4">
+                            <span class="">12 Oct 2023</span>
+                          </td>
+                          <td class="py-4 px-4">
+                            <span class="">12 Oct 2028</span>
+                          </td>
+                          <td class="py-4 px-4">Cat A - OCS / SCS</td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                              >Waiver granted</span
+                            >
+                          </td>
+                          <td class="py-4 px-4">
+                            <span
+                              class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                              >Active</span
+                            >
+                          </td>
+                          <td class="py-4 text-right px-4">
+                            <div class="flex gap-3">
+                              <a
+                                class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                                href="#"
+                                onclick="
+                                  const detailRow =
+                                    this.closest('tr').nextElementSibling;
+                                  const isHidden =
+                                    detailRow.classList.toggle('hidden');
+                                  this.textContent = isHidden
+                                    ? 'Expand'
+                                    : 'Collapse';
+                                "
+                                >Collapse</a
+                              >
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="border-b border-surface-container/50">
+                          <td class="pt-6" colspan="6">
+                            <div
+                              class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 mx-2 shadow-sm"
+                            >
+                              <div
+                                class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6"
+                              >
+                                <div class="flex flex-col gap-1">
+                                  <span
+                                    class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
+                                    >NGEMR FFI Note ID</span
+                                  ><span
+                                    class="font-semibold text-on-surface"
+                                    style="font-weight: normal"
+                                    >#01</span
+                                  >
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                  <span
+                                    class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
+                                    >Last Updated By</span
+                                  ><span
+                                    class="font-semibold text-on-surface"
+                                    style="font-weight: normal"
+                                    >Dr. A. Chen</span
+                                  >
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                  <span
+                                    class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
+                                    >Higher Authority</span
+                                  ><span
+                                    class="font-semibold text-on-surface"
+                                    style="font-weight: normal"
+                                    >CARMO</span
+                                  >
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                  <span
+                                    class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest"
+                                    >Submitting Medical Centre</span
+                                  ><span
+                                    class="font-semibold text-on-surface"
+                                    style="font-weight: normal"
+                                    >Nee Soon Medical Centre</span
+                                  >
+                                </div>
+                              </div>
+                              <div
+                                class="pt-6 border-t border-surface-container"
+                              >
+                                <span
+                                  class="text-on-surface-variant font-label-caps text-[10px] uppercase tracking-widest block mb-2"
+                                  >Remarks</span
+                                >
+                                <p
+                                  class="text-body-sm text-on-surface leading-relaxed"
+                                >
+                                  Clinical review completed. Patient fit for
+                                  deployment with minor conditions.
+                                </p>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div id="history-subsection">
+                    <div
+                      class="bg-surface-container-low px-4 py-2 border-b border-outline-variant mb-4 rounded-t flex justify-between items-center cursor-pointer hover:bg-surface-container transition-colors"
+                      id="history-toggle-header"
+                      onclick="
+                        const content = document.getElementById(
+                          'history-table-container',
+                        );
+                        const icon = document.getElementById('history-chevron');
+                        content.classList.toggle('hidden');
+                        icon.style.transform = content.classList.contains(
+                          'hidden',
+                        )
+                          ? 'rotate(0deg)'
+                          : 'rotate(180deg)';
+                      "
+                    >
+                      <h3
+                        class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
+                      >
+                        Inactive
+                      </h3>
+                      <span
+                        class="material-symbols-outlined text-outline text-[20px] transition-transform duration-200"
+                        id="history-chevron"
+                        style="transform: rotate(0deg)"
+                        >expand_more</span
+                      >
+                    </div>
+                    <div class="p-0 hidden" id="history-table-container">
+                      <table class="w-full text-left border-collapse">
+                        <thead>
+                          <tr
+                            class="border-b border-outline-variant bg-surface-container-lowest"
+                          >
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              FFI Issue Date
+                            </th>
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              FFI Expiry Date
+                            </th>
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              FFI Type
+                            </th>
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              Outcome
+                            </th>
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              Status
+                            </th>
+                            <th
+                              class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            >
+                              Action
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody
+                          class="font-body-sm text-body-sm text-on-surface"
+                        >
+                          <!-- INACTIVE ROW -->
+                          <tr
+                            class="inactive-row border-b border-surface-container/50"
+                          >
+                            <td class="py-4 px-4">
+                              <span class="">10 Jan 2021</span>
+                            </td>
+                            <td class="py-4 px-4">
+                              <span class="">10 Jan 2023</span>
+                            </td>
+                            <td class="py-4 px-4">Cat A - OCS / SCS</td>
+                            <td class="py-4 px-4">
+                              <span
+                                class="text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider text-on-surface-variant"
+                                >Unfit</span
+                              >
+                            </td>
+                            <td class="py-4 px-4">
+                              <span
+                                class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider"
+                                >Inactive</span
+                              >
+                            </td>
+                            <td class="py-4 text-right px-4">
+                              <div class="flex gap-3">
+                                <a
+                                  class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                                  href="#"
+                                  >Expand</a
+                                >
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
+              >
+                <div
+                  class="flex justify-between py-4 px-6 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
+                >
+                  <h2
+                    class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[28px] leading-none"
+                      >psychology</span
+                    >
+                    Clinical Decision Support Recommendation
+                  </h2>
+                </div>
+                <div class="flex flex-col p-6">
+                  <!-- CDS Section -->
+                  <div id="cdsContainer">
+                    <div
+                      class="flex flex-col min-h-[200px] items-center justify-center bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm text-center gap-2"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="mb-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"
+                      >
+                        <svg
+                          class="h-6 w-6"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                          <polyline points="2 17 12 22 22 17" />
+                          <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                      </div>
+
+                      <h3 class="text-[15px] font-semibold text-slate-900">
+                        No information found
+                      </h3>
+                      <p class="text-[13px] text-slate-500">
+                        Fetch to get evaluated criteria before submission.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
               <!-- Endorsement Decision Section -->
               <div class="w-full mt-4">
                 <div
@@ -1917,7 +1679,8 @@
                           <label
                             class="block font-label-caps text-slate-600 uppercase tracking-widest text-body-sm"
                           >
-                            To be approved by <span class="text-error">*</span>
+                            To be approved by
+                            <span class="text-error">*</span>
                           </label>
                           <div
                             class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"
@@ -2064,7 +1827,7 @@
                 </div>
               </div>
             </div>
-          </section>
+          </div>
         </div>
       </main>
     </div>
@@ -2443,9 +2206,12 @@
 
       document.addEventListener("DOMContentLoaded", () => {
         const fetchBtn = document.getElementById("fetchDataBtn");
-        const fetchDataIcon = document.getElementById("fetchIcon");
+        const fetchDataIcon = document.getElementById("fetchDataIcon");
         const fetchDataBtnText = document.getElementById("fetchDataBtnText");
 
+        const ffiSelection = document.getElementById(
+          "ffi-selection-subsection",
+        );
         const cdsContainer = document.getElementById("cdsContainer");
         const cdsSuggested = document.getElementById("cdsSuggested");
 
@@ -2472,270 +2238,64 @@
         }
 
         function renderSkeletons() {
-          cdsContainer.innerHTML = `
-          <div
-            class="border rounded-lg p-6 relative shadow-sm bg-gray-50 border-outline-variant"
-          >
-            <p class="text-sm font-bold uppercase tracking-widest mb-3">
-              Medical Requirements for Military Freefall / Tandem Jumps:
-            </p>
-            <div class="flex flex-col gap-4">
-              <div>
-                <span
-                  class="text-xs font-semibold uppercase leading-none"
-                  >Based on External Evaluation Criteria</span
-                >
-                <div class="grid grid-cols-1 gap-4">
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+          ffiSelection.innerHTML = `
+            <div class="flex flex-col gap-4 px-6">
+              <div class="flex items-center">
+                <div class="w-1/3">
+                  <span
+                    class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                    >FFI Type</span
                   >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <span
-                        class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                        >BMI</span
-                      >
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                </div>
+                <div class="w-2/3">
+                  <span
+                    class="font-data-tabular text-data-tabular text-on-surface"
                   >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <span
-                        class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                        >Blood Pressure</span
-                      >
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <span
-                        class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                        >Heart Rate</span
-                      >
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <span
-                        class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                        >HSP</span
-                      >
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
+                    <div class="h-6 w-1/3 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
+                  </span>
                 </div>
               </div>
-              <div>
-                <span
-                  class="text-xs font-semibold uppercase leading-none"
-                  >Based on SAF Evaluation Criteria</span
-                >
-                <div class="grid grid-cols-1 gap-4">
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+              <div class="flex items-center">
+                <div class="w-1/3">
+                  <span
+                    class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                    >Category</span
                   >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex flex-col">
-                        <span
-                          class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                          >Height</span
-                        >
-                        <span
-                          class="text-[11px] text-slate-500 leading-relaxed"
-                          >Required: Minimum 157 cm</span
-                        >
-                        <span
-                          class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                          >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                        >
-                      </div>
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+                </div>
+                <div class="w-2/3">
+                  <span
+                    class="font-data-tabular text-data-tabular text-on-surface"
                   >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex justify-between w-full">
-                        <div class="flex flex-col">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >Weight</span
-                          >
-                          <span
-                            class="text-[11px] text-slate-500 leading-relaxed"
-                            >Required: Minimum 54 kg</span
-                          >
-                          <span
-                            class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                            >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                          >
-                        </div>
-                        <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex justify-between w-full">
-                        <div class="flex flex-col">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >Best Corrected Visual Acuity</span
-                          >
-                          <span
-                            class="text-[11px] text-slate-500 leading-relaxed"
-                            >Required: At least 6/12</span
-                          >
-                          <span
-                            class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                            >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                          >
-                        </div>
-                        <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex flex-col">
-                        <span
-                          class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                          >PES</span
-                        >
-                        <span
-                          class="text-[11px] text-slate-500 leading-relaxed"
-                          >Required: Minimum B1</span
-                        >
-                        <span
-                          class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                          >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                        >
-                      </div>
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex flex-col">
-                        <span
-                          class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                          >Upper Limb Strength</span
-                        >
-                        <span
-                          class="text-[11px] text-slate-500 leading-relaxed"
-                          >Required: Able to pull > 30 lbs with either
-                          hand in any direction</span
-                        >
-                        <span
-                          class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                          >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                        >
-                      </div>
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                  >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex flex-col">
-                        <span
-                          class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                          >CXR</span
-                        >
-                        <span
-                          class="text-[11px] text-slate-500 leading-relaxed"
-                          >Required: Normal results with a minimum of 3
-                          months' validity remaining</span
-                        >
-                        <span
-                          class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                          >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                        >
-                      </div>
-                      <span class="h-[23px] rounded-[4px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span>
-                    </div>
-                  </div>
+                    <div class="h-6 w-1/3 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
+                  </span>
                 </div>
               </div>
-              <div>
-                <span
-                  class="text-xs font-semibold uppercase leading-none"
-                  >Evaluation for Free-Text Field</span
-                >
-                <div class="grid grid-cols-1 gap-4">
-                  <div
-                    class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
+              <div class="flex items-center">
+                <div class="w-1/3">
+                  <span
+                    class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                    >Sub Category</span
                   >
-                    <span class="material-symbols-outlined text-[20px]"
-                      >help</span
-                    >
-                    <div class="flex justify-between w-full">
-                      <div class="flex flex-col">
-                        <span
-                          class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                          >Cardiovascular and Respiratory Systems</span
-                        >
-                        <span
-                          class="text-[11px] text-slate-500 leading-relaxed"
-                          >What to check: Evaluate the patient's vital signs and ECG</span
-                        >
-                        <span
-                          class="inline-flex items-center text-[11px] text-slate-700 leading-relaxed font-medium gap-1"
-                          >Actual: <span class="inline-block h-[11px] rounded-[2px] bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out] w-28"></span></span
-                        >
-                      </div>
-                    </div>
-                  </div>
+                </div>
+                <div class="w-2/3">
+                  <span
+                    class="font-data-tabular text-data-tabular text-on-surface"
+                  >
+                    <div class="h-6 w-1/3 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
-        `;
+          `;
+
+          cdsContainer.innerHTML = `
+              <div class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm">
+                <div class="py-2">
+                  <div class="h-6 w-1/2 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
+                </div>
+                <div class="h-40 w-full rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div> 
+              </div>
+          `;
         }
 
         fetchBtn.addEventListener("click", async () => {
@@ -2754,6 +2314,54 @@
 
           try {
             const data = await fetchData();
+
+            ffiSelection.innerHTML = `
+              <div class="flex flex-col gap-4 px-6">
+                <div class="flex items-center">
+                  <div class="w-1/3">
+                    <span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >FFI Type</span
+                    >
+                  </div>
+                  <div class="w-2/3">
+                    <span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >Overseas</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-1/3">
+                    <span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >Category</span
+                    >
+                  </div>
+                  <div class="w-2/3">
+                    <span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >Category B</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-1/3">
+                    <span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >Sub Category</span
+                    >
+                  </div>
+                  <div class="w-2/3">
+                    <span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >Military Freefall / Tandem Jumps</span
+                    >
+                  </div>
+                </div>
+              </div>
+            `;
+
             cdsContainer.innerHTML = `
               <div
                 class="border rounded-lg p-6 relative shadow-sm bg-gray-50 border-outline-variant"
@@ -3031,301 +2639,88 @@
               "opacity-50",
             );
           } catch (error) {
-            cdsContainer.innerHTML = `
-            <div
-              class="border rounded-lg p-6 relative shadow-sm bg-gray-50 border-outline-variant"
-            >
-              <div>
-                <p class="text-sm font-bold uppercase tracking-widest mb-3">
-                  Medical Requirements for Military Freefall / Tandem Jumps:
-                </p>
-                <div class="flex flex-col gap-4">
-                  <div>
+            ffiSelection.innerHTML = `
+              <div class="flex flex-col gap-4 px-6">
+                <div class="flex items-center">
+                  <div class="w-1/3">
                     <span
-                      class="text-xs font-semibold uppercase leading-none"
-                      >Based on External Evaluation Criteria</span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >FFI Type</span
                     >
-                    <div class="grid grid-cols-1 gap-4">
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >BMI</span
-                          >
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >Blood Pressure</span
-                          >
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >Heart Rate</span
-                          >
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <span
-                            class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                            >HSP</span
-                          >
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                    </div>
                   </div>
-                  <div>
+                  <div class="w-2/3">
                     <span
-                      class="text-xs font-semibold uppercase leading-none"
-                      >Based on SAF Evaluation Criteria</span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >No records found. Fetch to get information.</span
                     >
-                    <div class="grid grid-cols-1 gap-4">
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >Height</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: Minimum 157 cm</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >Weight</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: Minimum 54 kg</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >Best Corrected Visual Acuity</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: At least 6/12</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >PES</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: Minimum B1</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >Upper Limb Strength</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: Able to pull > 30 lbs with either
-                              hand in any direction</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >CXR</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >Required: Normal results with a minimum of 3 months' validity remaining</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                          <span
-                            class="text-xs text-on-surface leading-relaxed italic text-slate-500 h-[23px]"
-                            >Fetch Error</span
-                          >
-                        </div>
-                      </div>
-                    </div>
                   </div>
-                  <div>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-1/3">
                     <span
-                      class="text-xs font-semibold uppercase leading-none"
-                      >Evaluation for Free-Text Field</span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >Category</span
                     >
-                    <div class="grid grid-cols-1 gap-4">
-                      <div
-                        class="flex items-center gap-3 bg-white p-3 rounded-lg border border-gray-100 shadow-sm"
-                      >
-                        <span class="material-symbols-outlined text-[20px]"
-                          >help</span
-                        >
-                        <div class="flex justify-between w-full">
-                          <div class="flex flex-col">
-                            <span
-                              class="flex items-center text-xs font-bold text-slate-800 uppercase leading-none"
-                              >Cardiovascular and Respiratory Systems</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-500 leading-relaxed"
-                              >What to check: Evaluate the patient's vital signs and ECG</span
-                            >
-                            <span
-                              class="text-[11px] text-slate-700 leading-relaxed font-medium"
-                              >Actual: Failed to retrieve data, please try again</span
-                            >
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                  </div>
+                  <div class="w-2/3">
+                    <span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >No records found. Fetch to get information.</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-1/3">
+                    <span
+                      class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                      >Sub Category</span
+                    >
+                  </div>
+                  <div class="w-2/3">
+                    <span
+                      class="font-data-tabular text-data-tabular text-on-surface"
+                      >No records found. Fetch to get information.</span
+                    >
                   </div>
                 </div>
               </div>
-            </div>
+            `;
+
+            cdsContainer.innerHTML = `
+              <div
+                class="flex flex-col min-h-[200px] items-center justify-center bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm text-center gap-2"
+              >
+                <div
+                  aria-hidden="true"
+                  class="mb-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"
+                >
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </div>
+
+                <h3 class="text-[15px] font-semibold text-slate-900">
+                  No information found
+                </h3>
+                <p class="text-[13px] text-slate-500">
+                  Fetch to get evaluated criteria before submission.
+                </p>
+              </div>
             `;
           } finally {
             fetchBtn.disabled = false;
             fetchDataIcon.classList.remove("animate-spin");
-            fetchDataBtnText.textContent = "Fetch Data";
+            fetchDataBtnText.textContent = "Fetch";
           }
         });
       });
