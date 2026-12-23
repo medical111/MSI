@@ -830,7 +830,6 @@
               <!-- Medical Board Selection-->
               <section
                 class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
-                id="ffi-info-section"
               >
                 <div
                   class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
@@ -898,7 +897,7 @@
               <!-- Medical Board History -->
               <section
                 class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
-                id="current-history-section"
+                id="medical-board-history-section"
               >
                 <div
                   class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
@@ -1117,472 +1116,55 @@
                   </div>
                 </div>
               </section>
-              <!--DIAGNOSIS AND EXCUSES INFORMATION-->
-              <!-- <section
+              <!--SOC Submission INFORMATION-->
+              <section
                 class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm"
               >
                 <div
-                  class="flex justify-between p-3 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
+                  class="px-6 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
                 >
-                  <div
-                    class="flex justify-between px-6 bg-surface-container-low rounded-t-lg"
+                  <h2
+                    class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
                   >
-                    <h2
-                      class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
+                    <span
+                      class="material-symbols-outlined text-[28px] leading-none"
+                      >sync_saved_locally</span
                     >
-                      <span
-                        class="material-symbols-outlined text-[28px] leading-none"
-                        >quick_reference_all</span
-                      >
-                      Medical Conditions from Past Medical Boards
-                    </h2>
-                  </div>
+                    SOC Submission
+                  </h2>
                 </div>
                 <div
-                  id="past-diagnosis-and-excuses-section"
+                  id="soc-submission-section"
                   class="flex flex-col p-6 space-y-6"
                 >
                   <div
-                    id="past-proposed-pulheems-section"
-                    class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6"
+                    class="flex flex-col min-h-[200px] items-center justify-center bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm text-center gap-2"
                   >
-                    <div>
-                      <div
-                        class="py-2 border-b border-outline-variant rounded-t"
-                      >
-                        <h3
-                          class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                        >
-                          Past PES
-                        </h3>
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table
-                          class="w-full text-left border-collapse min-w-max"
-                        >
-                          <thead>
-                            <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-xs text-on-surface-variant font-medium"
-                            >
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Board Date
-                              </th>
-                              <th
-                                class="py-3 px-4 uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Diagnosis
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                P
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                U
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                L
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                H
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                E(R)
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                E(L)
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                M
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                S
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                PES
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                L Code
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                N Code
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody
-                            class="divide-y divide-outline-variant/30 text-sm text-on-surface"
-                          >
-                            <tr
-                              class="col-hover:bg-surface-container-hover/50 transition-colors"
-                            >
-                              <td
-                                colspan="13"
-                                class="py-3.5 px-4 font-medium whitespace-nowrap"
-                              >
-                                No records found. Fetch to get diagnosis and
-                                recommend an outcome.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    id="past-proposed-mcs-section"
-                    class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6"
-                  >
-                    <div>
-                      <div
-                        class="py-2 border-b border-outline-variant rounded-t"
-                      >
-                        <h3
-                          class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                        >
-                          Past MCS
-                        </h3>
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table
-                          class="w-full text-left border-collapse min-w-max"
-                        >
-                          <thead>
-                            <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-xs text-on-surface-variant font-medium"
-                            >
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Board Date
-                              </th>
-                              <th
-                                class="py-3 px-4 uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Diagnosis
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                CR
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                N
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                P
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                A
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                U
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                L
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                H
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                V
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                C
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                              >
-                                S
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody
-                            class="divide-y divide-outline-variant/30 text-sm text-on-surface"
-                          >
-                            <tr
-                              class="col-hover:bg-surface-container-hover/50 transition-colors"
-                            >
-                              <td
-                                colspan="12"
-                                class="py-3.5 px-4 font-medium whitespace-nowrap"
-                              >
-                                No records found. Fetch to get diagnosis and
-                                recommend an outcome.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section> -->
-              <!--SOC Submission INFORMATION-->
-              <section
-                id="soc-submission-section"
-                class="bg-surface border border-outline-variant rounded-lg flex flex-col shadow-sm hidden"
-              >
-                <div
-                  class="flex justify-between p-3 py-4 border-b border-outline-variant bg-surface-container-low rounded-t-lg"
-                >
-                  <div
-                    class="flex justify-between px-6 bg-surface-container-low rounded-t-lg"
-                  >
-                    <h2
-                      class="font-headline-section text-headline-section text-on-surface flex items-center gap-2"
+                    <div
+                      aria-hidden="true"
+                      class="mb-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"
                     >
-                      <span
-                        class="material-symbols-outlined text-[28px] leading-none"
-                        >sync_saved_locally</span
+                      <svg
+                        class="h-6 w-6"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
                       >
-                      SOC Submission
-                    </h2>
-                  </div>
-                </div>
-                <div class="flex flex-col p-6 space-y-6">
-                  <!-- PES Section -->
-                  <div
-                    id="proposed-pulheems-section"
-                    class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6"
-                  >
-                    <div>
-                      <div
-                        class="py-2 border-b border-outline-variant rounded-t"
-                      >
-                        <h3
-                          class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                        >
-                          Proposed PULHEEMS
-                        </h3>
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table
-                          class="w-full text-left border-collapse min-w-max"
-                        >
-                          <thead>
-                            <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                            >
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Problem
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Domain
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Score
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Problem Summary
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody
-                            class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                          >
-                            <tr
-                              class="col-hover:bg-surface-container-hover/50 transition-colors"
-                            >
-                              <td
-                                colspan="4"
-                                class="py-3.5 px-4 font-medium whitespace-nowrap"
-                              >
-                                No records found. Fetch to get diagnosis and
-                                recommend an outcome.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                      </svg>
                     </div>
-                  </div>
-                  <!-- MCS -->
-                  <div
-                    id="proposed-mcs-section"
-                    class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6"
-                  >
-                    <div>
-                      <div
-                        class="py-2 border-b border-outline-variant rounded-t"
-                      >
-                        <h3
-                          class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                        >
-                          Proposed MCS
-                        </h3>
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table
-                          class="w-full text-left border-collapse min-w-max"
-                        >
-                          <thead>
-                            <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                            >
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Problem
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Domain
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Score
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Problem Summary
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody
-                            class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                          >
-                            <tr
-                              class="col-hover:bg-surface-container-hover/50 transition-colors"
-                            >
-                              <td
-                                colspan="4"
-                                class="py-3.5 px-4 font-medium whitespace-nowrap"
-                              >
-                                No records found. Fetch to get diagnosis and
-                                recommend an outcome.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    id="excuses-section"
-                    class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6"
-                  >
-                    <div>
-                      <div
-                        class="py-2 border-b border-outline-variant rounded-t"
-                      >
-                        <h3
-                          class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                        >
-                          Past Approved Long-Term and Permanent Excuses
-                        </h3>
-                      </div>
-                      <div class="overflow-x-auto">
-                        <table
-                          class="w-full text-left border-collapse min-w-max"
-                        >
-                          <thead>
-                            <tr
-                              class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                            >
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Category
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                              >
-                                Type
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                IRB Eligibility
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Permanent
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Start Date
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                Duration
-                              </th>
-                              <th
-                                class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                              >
-                                End Date
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody
-                            class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                          >
-                            <tr
-                              class="col-hover:bg-surface-container-hover/50 transition-colors"
-                            >
-                              <td
-                                colspan="7"
-                                class="py-3.5 px-4 font-medium whitespace-nowrap"
-                              >
-                                No records found. Fetch to get excuses and
-                                recommend an outcome.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
+
+                    <h3 class="text-[15px] font-semibold text-slate-900">
+                      No information found
+                    </h3>
+                    <p class="text-[13px] text-slate-500">
+                      Fetch to get information and recommend an outcome.
+                    </p>
                   </div>
                 </div>
               </section>
@@ -1610,316 +1192,6 @@
               </a>
             </div>
           </div>
-          <!-- <section
-            class="border rounded-lg p-6 relative shadow-sm bg-green-50 border-green-300"
-          >
-            <div class="flex justify-between items-center mb-8">
-              <h2
-                class="font-headline-section text-headline-section text-on-surface m-0 flex items-center gap-2"
-              >
-                <span class="material-symbols-outlined text-[28px] leading-none"
-                  >psychology</span
-                >
-                Clinical Decision Support Recommendation
-              </h2>
-              <span
-                class="font-status-badge text-status-badge bg-green-100 text-green-800 px-3 py-1 rounded-full shadow-sm flex items-center gap-1"
-              >
-                <span class="material-symbols-outlined text-[14px]"
-                  >auto_awesome</span
-                >
-                CDS Suggestion
-              </span>
-            </div>
-            <div class="relative mb-4">
-              <div
-                class="block border rounded p-4 mb-6 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-              >
-                <div class="flex items-center justify-center gap-2 mb-3">
-                  <div
-                    class="font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                  >
-                    Recommended MCS Score
-                  </div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-4" id="recommended-mcs-inputs">
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >CR</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="4"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >N</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="5"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >P</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="2"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >A</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="3"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >U</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="7"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >L</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >H</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="4"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >V</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="3"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >C</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="2"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >S</span
-                    >
-                    <input
-                      class="score-input mcs-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="6"
-                      disabled
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-8 mt-2">
-                <div class="relative">
-                  <div
-                    class="block border rounded p-4 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-                  >
-                    <div class="flex items-center justify-center gap-2 mb-3">
-                      <div
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        Recommended Disposition
-                      </div>
-                    </div>
-                    <div class="text-2xl font-bold text-primary text-center">FIT</div>
-                  </div>
-                </div>
-                <div class="relative">
-                  <div
-                    class="block border rounded p-4 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-                  >
-                    <div class="flex items-center justify-center gap-2 mb-3">
-                      <div
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        MCS Validity
-                      </div>
-                    </div>
-                    <div class="text-2xl font-bold text-primary text-center">Permanent</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="block border rounded p-4 mb-6 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-              >
-                <div class="flex items-center justify-center gap-2 mb-3">
-                  <div
-                    class="font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                  >
-                    Recommended PULHEEMS (1-5)
-                  </div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-4" id="recommended-pulheems-inputs">
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >P</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="4"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >U</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >L</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="2"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >H</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >E</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >E</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >M</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                  <div class="flex flex-col items-center w-8 space-y-2">
-                    <span class="text-xs text-outline font-label-caps text-slate-600"
-                      >S</span
-                    >
-                    <input
-                      class="score-input pul-input h-10 w-10 rounded-lg border border-slate-300 text-center text-body-md [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                      type="number"
-                      value="1"
-                      disabled
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-8 mt-2">
-                <div class="relative">
-                  <div
-                    class="block border rounded p-4 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-                  >
-                    <div class="flex items-center justify-center gap-2 mb-3">
-                      <div
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        Recommended PES
-                      </div>
-                    </div>
-                    <div class="text-2xl font-bold text-primary text-center">E9 L1</div>
-                  </div>
-                </div>
-                <div class="relative">
-                  <div
-                    class="block border rounded p-4 bg-white/60 border-emerald-100/50 ring-1 ring-emerald-100"
-                  >
-                    <div class="flex items-center justify-center gap-2 mb-3">
-                      <div
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                      >
-                        PES Validity
-                      </div>
-                    </div>
-                    <div class="text-2xl font-bold text-primary text-center">Permanent</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section> -->
         </div>
       </main>
     </div>
@@ -2451,27 +1723,15 @@
       });
 
       document.addEventListener("DOMContentLoaded", () => {
-        const fetchCDSBtn = document.getElementById("fetchDataBtn");
+        const fetchDataBtn = document.getElementById("fetchDataBtn");
         const fetchDataIcon = document.getElementById("fetchDataIcon");
         const fetchDataBtnText = document.getElementById("fetchDataBtnText");
 
         const medicalBoardSelectionSection = document.getElementById(
           "medical-board-selection-section",
         );
-        // const pastDiagnosisPESSection = document.getElementById(
-        //   "past-proposed-pulheems-section",
-        // );
-        // const pastDiagnosisMCSSection = document.getElementById(
-        //   "past-proposed-mcs-section",
-        // );
-        const excusesSection = document.getElementById("excuses-section");
-        const proposedPULHEEMSSection = document.getElementById(
-          "proposed-pulheems-section",
-        );
-        const proposedMCSSection = document.getElementById(
-          "proposed-mcs-section",
-        );
 
+        const excusesSection = document.getElementById("excuses-section");
         const socSubmissionSection = document.getElementById(
           "soc-submission-section",
         );
@@ -2657,537 +1917,27 @@
               </div>
               `;
 
-          // pastDiagnosisPESSection.innerHTML = `
-          // <div>
-          //   <div class="py-2 border-b border-outline-variant rounded-t">
-          //     <h3
-          //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-          //     >
-          //       Past PES
-          //     </h3>
-          //   </div>
-          //   <div class="overflow-x-auto">
-          //     <table class="w-full text-left border-collapse min-w-max">
-          //       <thead>
-          //         <tr
-          //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-          //         >
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             Board Date
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-          //           >
-          //             Diagnosis
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             P
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             U
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             L
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             H
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             E(R)
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             E(L)
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             M
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             S
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             PES
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             L Code
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             N Code
-          //           </th>
-          //         </tr>
-          //       </thead>
-          //       <tbody
-          //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-          //       >
-          //         <tr
-          //           class="hover:bg-surface-container-hover/50 transition-colors"
-          //         >
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-12 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-12 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //         </tr>
-          //       </tbody>
-          //     </table>
-          //   </div>
-          // </div>
-          // `;
-
-          // pastDiagnosisMCSSection.innerHTML = `
-          // <div>
-          //   <div class="py-2 border-b border-outline-variant rounded-t">
-          //     <h3
-          //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-          //     >
-          //       Past MCS
-          //     </h3>
-          //   </div>
-          //   <div  class="overflow-x-auto">
-          //     <table class="w-full text-left border-collapse min-w-max">
-          //       <thead>
-          //         <tr
-          //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-          //         >
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             Board Date
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-          //           >
-          //             Diagnosis
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             CR
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             N
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             P
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             A
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             U
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             L
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             H
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             V
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             C
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-          //           >
-          //             S
-          //           </th>
-          //         </tr>
-          //       </thead>
-          //       <tbody
-          //         id="proposed-mcs-section"
-          //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-          //       >
-          //         <tr
-          //           class="hover:bg-surface-container-hover/50 transition-colors"
-          //         >
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-12 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td
-          //             class="py-3.5 px-3 text-center text-on-surface-variant"
-          //           >
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //         </tr>
-          //       </tbody>
-          //     </table>
-          //   </div>
-          // </div>
-          // `;
-
-          // excusesSection.innerHTML = `
-          // <div>
-          //   <div
-          //     class="py-2 border-b border-outline-variant rounded-t"
-          //   >
-          //     <h3
-          //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-          //     >
-          //       Past Approved Long-Term and Permanent Excuses
-          //     </h3>
-          //   </div>
-          //   <div class="overflow-x-auto">
-          //     <table class="w-full text-left border-collapse min-w-max">
-          //       <thead>
-          //         <tr
-          //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-          //         >
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-          //           >
-          //             Category
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-          //           >
-          //             Type
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             IRB Eligibility
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             Permanent
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             Start Date
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             Duration
-          //           </th>
-          //           <th
-          //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-          //           >
-          //             End Date
-          //           </th>
-          //         </tr>
-          //       </thead>
-          //       <tbody
-          //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-          //       >
-          //         <tr
-          //           class="col-hover:bg-surface-container-hover/50 transition-colors"
-          //         >
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="mx-auto h-10 w-10 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-          //             <div class="mx-auto h-10 w-20 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-          //           </td>
-          //         </tr>
-          //       </tbody>
-          //     </table>
-          //   </div>
-          // </div>
-          // `;
-
-          proposedPULHEEMSSection.innerHTML = `
-              <div>
-                <div class="py-2 border-b border-outline-variant rounded-t">
-                  <h3
-                    class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                  >
-                    Proposed PULHEEMS
-                  </h3>
+          socSubmissionSection.innerHTML = `
+              <div class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm">
+                <div class="py-2">
+                  <div class="h-6 w-1/4 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
                 </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse min-w-max">
-                    <thead>
-                      <tr
-                        class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                      >
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                        >
-                          Problem
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Domain
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Score
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Problem Summary
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody
-                      class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                    >
-                      <tr
-                        class="hover:bg-surface-container-hover/50 transition-colors"
-                      >
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <div class="h-40 w-full rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div> 
               </div>
-              `;
-
-          proposedMCSSection.innerHTML = `
-              <div>
-                <div class="py-2 border-b border-outline-variant rounded-t">
-                  <h3
-                    class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                  >
-                    Proposed MCS
-                  </h3>
-                </div>
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse min-w-max">
-                    <thead>
-                      <tr
-                        class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                      >
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                        >
-                          Problem
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Domain
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Score
-                        </th>
-                        <th
-                          class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >
-                          Problem Summary
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody
-                      class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                    >
-                      <tr
-                        class="hover:bg-surface-container-hover/50 transition-colors"
-                      >
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                        <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                          <div class="h-10 w-28 rounded-lg bg-[linear-gradient(90deg,#e2e8f0_25%,#f1f5f9_50%,#e2e8f0_75%)] bg-[length:200%_100%] animate-[shimmer_1.5s_infinite_ease-in-out]"></div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              `;
+          `;
         }
 
-        fetchCDSBtn.addEventListener("click", async () => {
+        fetchDataBtn.addEventListener("click", async () => {
+          fetchDataBtn.disabled = true;
           fetchDataIcon.classList.add("animate-spin");
           fetchDataBtnText.textContent = "Fetching";
 
-          submitBtn.classList.add(
-            "cursor-not-allowed",
-            "pointer-events-none",
-            "cursor-default",
-            "opacity-50",
-          );
+          submitBtn.disabled = true;
+          submitBtn.classList.add("pointer-events-none", "opacity-50");
 
           renderSkeletons();
 
           try {
-            socSubmissionSection.classList.add("hidden");
             const data = await fetchData();
 
             medicalBoardSelectionSection.innerHTML = `
@@ -3262,901 +2012,8 @@
                 </div>
                 `;
 
-            // pastDiagnosisPESSection.innerHTML = `
-            // <div>
-            //   <div class="py-2 border-b border-outline-variant rounded-t">
-            //     <h3
-            //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-            //     >
-            //       Past PES
-            //     </h3>
-            //   </div>
-            //   <div class="overflow-x-auto">
-            //     <table class="w-full text-left border-collapse min-w-max">
-            //       <thead>
-            //         <tr
-            //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-            //         >
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-            //           >
-            //             Board Date
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-            //           >
-            //             Diagnosis
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             P
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             U
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             H
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             E(R)
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             E(L)
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             M
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             S
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             PES
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L Code
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             N Code
-            //           </th>
-            //         </tr>
-            //       </thead>
-            //       <tbody
-            //         id="past-diagnosis-pes-records-section"
-            //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-            //       >
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.pes_backpain_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Back Pain
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_E_R}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_E_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_M}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_S}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_status}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_lcode}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_backpain_ncode}
-            //           </td>
-            //         </tr>
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.pes_asthma_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Acute Asthma
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_E_R}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_E_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_S}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_status}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_lcode}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_asthma_ncode}
-            //           </td>
-            //         </tr>
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.pes_depression_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Depression
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_E_R}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_E_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_S}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_status}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_lcode}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.pes_depression_ncode}
-            //           </td>
-            //         </tr>
-            //       </tbody>
-            //     </table>
-            //   </div>
-            // </div>
-            // `;
-
-            // pastDiagnosisMCSSection.innerHTML = `
-            // <div>
-            //   <div class="py-2 border-b border-outline-variant rounded-t">
-            //     <h3
-            //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-            //     >
-            //       Past MCS
-            //     </h3>
-            //   </div>
-            //   <div class="overflow-x-auto">
-            //     <table class="w-full text-left border-collapse min-w-max">
-            //       <thead>
-            //         <tr
-            //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-            //         >
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-            //           >
-            //             Board Date
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-            //           >
-            //             Diagnosis
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             CR
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             N
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             P
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             A
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             U
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             H
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             V
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             C
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             S
-            //           </th>
-            //         </tr>
-            //       </thead>
-            //       <tbody
-            //         id="past-diagnosis-mcs-records-section"
-            //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-            //       >
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.mcs_backpain_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Back Pain
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_CR}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_N}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_A}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_V}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_C}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_backpain_S}
-            //           </td>
-            //         </tr>
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.mcs_asthma_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Acute Asthma
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_CR}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_N}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_A}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_V}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_C}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_asthma_S}
-            //           </td>
-            //         </tr>
-            //         <tr
-            //           class="hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td class="py-3.5 px-3 text-on-surface-variant">
-            //             ${data.mcs_depression_board_date}
-            //           </td>
-            //           <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-            //             Depression
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_CR}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_N}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_P}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_A}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_U}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_L}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_H}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_V}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_C}
-            //           </td>
-            //           <td
-            //             class="py-3.5 px-3 text-center text-on-surface-variant"
-            //           >
-            //             ${data.mcs_depression_S}
-            //           </td>
-            //         </tr>
-            //       </tbody>
-            //     </table>
-            //   </div>
-            // </div>
-            // `;
-
-            excusesSection.innerHTML = `
-                <div>
-                  <div
-                    class="py-2 border-b border-outline-variant rounded-t"
-                  >
-                    <h3
-                      class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                    >
-                      Past Approved Long-Term and Permanent Excuses
-                    </h3>
-                  </div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-max">
-                      <thead>
-                        <tr
-                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                        >
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Category
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Type
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            IRB Eligibility
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Permanent
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Start Date
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Duration
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            End Date
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                          >
-                            Action
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody
-                        class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                      >
-                        <tr
-                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                        >
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                            colspan="8"
-                          >
-                            Active Excuses
-                          </th>
-                        </tr>
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_firearms_category}
-                          </td>
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_firearms_type}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_firearms_irb}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_firearms_perm}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_firearms_start_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_firearms_duration}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_firearms_end_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            <button
-                              data-role="toggle-discontinue"
-                              data-record-key="${data.excuses_firearms_category}||${data.excuses_firearms_type}"
-                              data-category="${data.excuses_firearms_category}"
-                              data-type="${data.excuses_firearms_type}"
-                              data-irb="${data.excuses_firearms_irb}"
-                              data-perm="${data.excuses_firearms_perm}"
-                              data-start-date="${data.excuses_firearms_start_date}"
-                              data-duration="${data.excuses_firearms_duration}"
-                              data-end-date="${data.excuses_firearms_end_date}"
-                              class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                            >
-                              Discontinue
-                            </button>
-                          </td>
-                        </tr>
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_perm_hearing_category}
-                          </td>
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_perm_hearing_type}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_perm_hearing_irb}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_perm_hearing_perm}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_perm_hearing_start_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_perm_hearing_duration}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_perm_hearing_end_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            <button
-                              data-role="toggle-discontinue"
-                              data-record-key="${data.excuses_perm_hearing_category}||${data.excuses_perm_hearing_type}"
-                              data-category="${data.excuses_perm_hearing_category}"
-                              data-type="${data.excuses_perm_hearing_type}"
-                              data-irb="${data.excuses_perm_hearing_irb}"
-                              data-perm="${data.excuses_perm_hearing_perm}"
-                              data-start-date="${data.excuses_perm_hearing_start_date}"
-                              data-duration="${data.excuses_perm_hearing_duration}"
-                              data-end-date="${data.excuses_perm_hearing_end_date}"
-                              class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
-                            >
-                              Discontinue
-                            </button>
-                          </td>
-                        </tr>
-                        <tr
-                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                        >
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                            colspan="8"
-                          >
-                            Past Excuses
-                          </th>
-                        </tr>
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_temp_hearing_category}
-                          </td>
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_temp_hearing_type}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_temp_hearing_irb}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_temp_hearing_perm}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_temp_hearing_start_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_temp_hearing_duration}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_temp_hearing_end_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            -
-                          </td>
-                        </tr>
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_ippt_category}
-                          </td>
-                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
-                            ${data.excuses_ippt_type}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_ippt_irb}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_ippt_perm}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_ippt_start_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_ippt_duration}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            ${data.excuses_ippt_end_date}
-                          </td>
-                          <td class="py-3.5 px-4 text-on-surface-variant">
-                            -
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <div>
-                  <div
-                    class="py-2 border-b border-outline-variant rounded-t"
-                  >
-                    <h3
-                      class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                    >
-                      CDS Suggested Excuses
-                    </h3>
-                  </div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-max">
-                      <thead>
-                        <tr
-                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                        >
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Status
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Category
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Type
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            IRB Eligibility
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Permanent
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody id="suggested-excuses-body" class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"></tbody>
-                    </table>
-                  </div>
-                </div>
-                <div>
-                  <div
-                    class="py-2 border-b border-outline-variant rounded-t flex items-center justify-between"
-                  >
-                    <h3
-                      class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-                    >
-                      Proposed Excuses for Boarding
-                    </h3>
-                    <button
-                      type="button"
-                      data-role="copy-suggested"
-                      class="rounded border border-primary/40 bg-surface-container-low px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary/70 hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Copy Suggested
-                    </button>
-                  </div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-max">
-                      <thead>
-                        <tr
-                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-                        >
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Status
-                          </th>
-                          <th class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap">
-                            Entry Type
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Category
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-                          >
-                            Type
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            IRB Eligibility
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Permanent
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Duration
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-                          >
-                            Action
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody id="proposed-excuses-body" class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"></tbody>
-                    </table>
-                  </div>
-                </div>
-                `;
-
-            proposedPULHEEMSSection.innerHTML = `
+            socSubmissionSection.innerHTML = `
+              <div class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6">
                 <div>
                   <div class="py-2 border-b border-outline-variant rounded-t">
                     <h3
@@ -5513,9 +3370,8 @@
                     </div>
                   </div>
                 </div>
-                `;
-
-            proposedMCSSection.innerHTML = `
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6">
                 <div>
                   <div class="py-2 border-b border-outline-variant rounded-t">
                     <h3
@@ -7171,275 +5027,8 @@
                     </div>
                   </div>
                 </div>
-                `;
-            submitBtn.classList.remove(
-              "cursor-not-allowed",
-              "pointer-events-none",
-              "cursor-default",
-              "opacity-50",
-            );
-            calculatePulheemsMax();
-            calculateMCSMax();
-            updatePESValidity();
-            updateMCSValidity();
-            handleTempDispostion();
-            renderProposedResults();
-            renderSuggestedResults();
-          } catch (error) {
-            console.log(error);
-            medicalBoardSelectionSection.innerHTML = `
-                <div class="flex flex-col gap-4 px-6">
-                  <div class="flex items-center">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >Board Type</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >No records found. Fetch to get information.</span
-                      >
-                    </div>
-                  </div>
-                  <div class="flex items-center">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >Medical Centre</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >No records found. Fetch to get information.</span
-                      >
-                    </div>
-                  </div>
-                  <div class="flex items-start">
-                    <div class="w-1/3">
-                      <span
-                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
-                        >Reason for Boarding</span
-                      >
-                    </div>
-                    <div class="w-2/3">
-                      <span
-                        class="font-data-tabular text-data-tabular text-on-surface"
-                        >No records found. Fetch to get information.</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                `;
-
-            // pastDiagnosisPESSection.innerHTML = `
-            // <div>
-            //   <div
-            //     class="py-2 border-b border-outline-variant rounded-t"
-            //   >
-            //     <h3
-            //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-            //     >
-            //       Past PES
-            //     </h3>
-            //   </div>
-            //   <div class="overflow-x-auto">
-            //     <table
-            //       class="w-full text-left border-collapse min-w-max"
-            //     >
-            //       <thead>
-            //         <tr
-            //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-            //         >
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-            //           >
-            //             Board Date
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-            //           >
-            //             Diagnosis
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             P
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             U
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             H
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             E(R)
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             E(L)
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             M
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             S
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             PES
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L Code
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             N Code
-            //           </th>
-            //         </tr>
-            //       </thead>
-            //       <tbody
-            //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-            //       >
-            //         <tr
-            //           class="col-hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td
-            //             colspan="13"
-            //             class="py-3.5 px-4 font-medium whitespace-nowrap"
-            //           >
-            //             No records found. Fetch to get diagnosis and
-            //             recommend an outcome.
-            //           </td>
-            //         </tr>
-            //       </tbody>
-            //     </table>
-            //   </div>
-            // </div>
-            // `;
-
-            // pastDiagnosisMCSSection.innerHTML = `
-            // <div>
-            //   <div
-            //     class="py-2 border-b border-outline-variant rounded-t"
-            //   >
-            //     <h3
-            //       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
-            //     >
-            //       Past MCS
-            //     </h3>
-            //   </div>
-            //   <div class="overflow-x-auto">
-            //     <table class="w-full text-left border-collapse min-w-max">
-            //       <thead>
-            //         <tr
-            //           class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
-            //         >
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-            //           >
-            //             Board Date
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
-            //           >
-            //             Diagnosis
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             CR
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             N
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             P
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             A
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             U
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             L
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             H
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             V
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             C
-            //           </th>
-            //           <th
-            //             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
-            //           >
-            //             S
-            //           </th>
-            //         </tr>
-            //       </thead>
-            //       <tbody
-            //         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-            //       >
-            //         <tr
-            //           class="col-hover:bg-surface-container-hover/50 transition-colors"
-            //         >
-            //           <td
-            //             colspan="12"
-            //             class="py-3.5 px-4 font-medium whitespace-nowrap"
-            //           >
-            //             No records found. Fetch to get diagnosis and
-            //             recommend an outcome.
-            //           </td>
-            //         </tr>
-            //       </tbody>
-            //     </table>
-            //   </div>
-            // </div>
-            // `;
-
-            excusesSection.innerHTML = `
+              </div>  
+              <div class="bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm space-y-6">
                 <div>
                   <div
                     class="py-2 border-b border-outline-variant rounded-t"
@@ -7502,29 +5091,175 @@
                         class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
                       >
                         <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
+                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
                         >
-                          <td
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
                             colspan="8"
-                            class="py-3.5 px-4 font-medium whitespace-nowrap"
                           >
-                            No records found. Fetch to get excuses and
-                            recommend an outcome.
+                            Active Excuses
+                          </th>
+                        </tr>
+                        <tr
+                          class="col-hover:bg-surface-container-hover/50 transition-colors"
+                        >
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_firearms_category}
+                          </td>
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_firearms_type}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_firearms_irb}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_firearms_perm}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_firearms_start_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_firearms_duration}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_firearms_end_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            <button
+                              data-role="toggle-discontinue"
+                              data-record-key="${data.excuses_firearms_category}||${data.excuses_firearms_type}"
+                              data-category="${data.excuses_firearms_category}"
+                              data-type="${data.excuses_firearms_type}"
+                              data-irb="${data.excuses_firearms_irb}"
+                              data-perm="${data.excuses_firearms_perm}"
+                              data-start-date="${data.excuses_firearms_start_date}"
+                              data-duration="${data.excuses_firearms_duration}"
+                              data-end-date="${data.excuses_firearms_end_date}"
+                              class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                            >
+                              Discontinue
+                            </button>
+                          </td>
+                        </tr>
+                        <tr
+                          class="col-hover:bg-surface-container-hover/50 transition-colors"
+                        >
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_perm_hearing_category}
+                          </td>
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_perm_hearing_type}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_perm_hearing_irb}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_perm_hearing_perm}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_perm_hearing_start_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_perm_hearing_duration}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_perm_hearing_end_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            <button
+                              data-role="toggle-discontinue"
+                              data-record-key="${data.excuses_perm_hearing_category}||${data.excuses_perm_hearing_type}"
+                              data-category="${data.excuses_perm_hearing_category}"
+                              data-type="${data.excuses_perm_hearing_type}"
+                              data-irb="${data.excuses_perm_hearing_irb}"
+                              data-perm="${data.excuses_perm_hearing_perm}"
+                              data-start-date="${data.excuses_perm_hearing_start_date}"
+                              data-duration="${data.excuses_perm_hearing_duration}"
+                              data-end-date="${data.excuses_perm_hearing_end_date}"
+                              class="bg-surface-container-low text-primary text-xs font-bold px-3 py-1 rounded hover:bg-surface-container-high transition-colors border border-primary/20 hover:border-primary/50"
+                            >
+                              Discontinue
+                            </button>
+                          </td>
+                        </tr>
+                        <tr
+                          class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant font-medium"
+                        >
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
+                            colspan="8"
+                          >
+                            Past Excuses
+                          </th>
+                        </tr>
+                        <tr
+                          class="col-hover:bg-surface-container-hover/50 transition-colors"
+                        >
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_temp_hearing_category}
+                          </td>
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_temp_hearing_type}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_temp_hearing_irb}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_temp_hearing_perm}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_temp_hearing_start_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_temp_hearing_duration}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_temp_hearing_end_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            -
+                          </td>
+                        </tr>
+                        <tr
+                          class="col-hover:bg-surface-container-hover/50 transition-colors"
+                        >
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_ippt_category}
+                          </td>
+                          <td class="py-3.5 px-4 font-medium whitespace-nowrap">
+                            ${data.excuses_ippt_type}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_ippt_irb}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_ippt_perm}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_ippt_start_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_ippt_duration}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            ${data.excuses_ippt_end_date}
+                          </td>
+                          <td class="py-3.5 px-4 text-on-surface-variant">
+                            -
                           </td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
                 </div>
-                `;
-
-            proposedPULHEEMSSection.innerHTML = `
                 <div>
-                  <div class="py-2 border-b border-outline-variant rounded-t">
+                  <div
+                    class="py-2 border-b border-outline-variant rounded-t"
+                  >
                     <h3
                       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
                     >
-                      Proposed PULHEEMS
+                      CDS Suggested Excuses
                     </h3>
                   </div>
                   <div class="overflow-x-auto">
@@ -7536,53 +5271,50 @@
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
                           >
-                            Problem
+                            Status
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
+                          >
+                            Category
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
+                          >
+                            Type
                           </th>
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
                           >
-                            Domain
+                            IRB Eligibility
                           </th>
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
                           >
-                            Score
-                          </th>
-                          <th
-                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
-                          >
-                            Problem Summary
+                            Permanent
                           </th>
                         </tr>
                       </thead>
-                      <tbody
-                        class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                      >
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td
-                            colspan="4"
-                            class="py-3.5 px-4 font-medium whitespace-nowrap"
-                          >
-                            No records found. Fetch to get diagnosis and recommend
-                            an outcome.
-                          </td>
-                        </tr>
-                      </tbody>
+                      <tbody id="suggested-excuses-body" class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"></tbody>
                     </table>
                   </div>
                 </div>
-                `;
-
-            proposedMCSSection.innerHTML = `
                 <div>
-                  <div class="py-2 border-b border-outline-variant rounded-t">
+                  <div
+                    class="py-2 border-b border-outline-variant rounded-t flex items-center justify-between"
+                  >
                     <h3
                       class="font-headline-section text-sm text-on-surface uppercase tracking-wider"
                     >
-                      Proposed MCS
+                      Proposed Excuses for Boarding
                     </h3>
+                    <button
+                      type="button"
+                      data-role="copy-suggested"
+                      class="rounded border border-primary/40 bg-surface-container-low px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary/70 hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      Copy Suggested
+                    </button>
                   </div>
                   <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse min-w-max">
@@ -7593,49 +5325,150 @@
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
                           >
-                            Problem
+                            Status
+                          </th>
+                          <th class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap">
+                            Entry Type
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
+                          >
+                            Category
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps uppercase tracking-wider whitespace-nowrap"
+                          >
+                            Type
                           </th>
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
                           >
-                            Domain
+                            IRB Eligibility
                           </th>
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
                           >
-                            Score
+                            Permanent
                           </th>
                           <th
                             class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase"
                           >
-                            Problem Summary
+                            Duration
+                          </th>
+                          <th
+                            class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase text-center"
+                          >
+                            Action
                           </th>
                         </tr>
                       </thead>
-                      <tbody
-                        class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"
-                      >
-                        <tr
-                          class="col-hover:bg-surface-container-hover/50 transition-colors"
-                        >
-                          <td
-                            colspan="4"
-                            class="py-3.5 px-4 font-medium whitespace-nowrap"
-                          >
-                            No records found. Fetch to get diagnosis and recommend
-                            an outcome.
-                          </td>
-                        </tr>
-                      </tbody>
+                      <tbody id="proposed-excuses-body" class="divide-y divide-outline-variant/30 text-body-sm text-on-surface"></tbody>
                     </table>
                   </div>
                 </div>
+              </div>
+            `;
+
+            submitBtn.classList.remove(
+              "cursor-not-allowed",
+              "pointer-events-none",
+              "cursor-default",
+              "opacity-50",
+            );
+            calculatePulheemsMax();
+            calculateMCSMax();
+            updatePESValidity();
+            updateMCSValidity();
+            handleTempDispostion();
+            renderProposedResults();
+            renderSuggestedResults();
+          } catch (error) {
+            console.log(error);
+            medicalBoardSelectionSection.innerHTML = `
+                <div class="flex flex-col gap-4 px-6">
+                  <div class="flex items-center">
+                    <div class="w-1/3">
+                      <span
+                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                        >Board Type</span
+                      >
+                    </div>
+                    <div class="w-2/3">
+                      <span
+                        class="font-data-tabular text-data-tabular text-on-surface"
+                        >No records found. Fetch to get information.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="flex items-center">
+                    <div class="w-1/3">
+                      <span
+                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                        >Medical Centre</span
+                      >
+                    </div>
+                    <div class="w-2/3">
+                      <span
+                        class="font-data-tabular text-data-tabular text-on-surface"
+                        >No records found. Fetch to get information.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-1/3">
+                      <span
+                        class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                        >Reason for Boarding</span
+                      >
+                    </div>
+                    <div class="w-2/3">
+                      <span
+                        class="font-data-tabular text-data-tabular text-on-surface"
+                        >No records found. Fetch to get information.</span
+                      >
+                    </div>
+                  </div>
+                </div>
                 `;
+
+            socSubmissionSection.innerHTML = `
+              <div
+                class="flex flex-col min-h-[200px] items-center justify-center bg-white p-5 rounded-xl border border-outline-variant/60 shadow-sm text-center gap-2"
+              >
+                <div
+                  aria-hidden="true"
+                  class="mb-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"
+                >
+                  <svg
+                    class="h-6 w-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </div>
+
+                <h3 class="text-[15px] font-semibold text-slate-900">
+                  No information found
+                </h3>
+                <p class="text-[13px] text-slate-500">
+                  Fetch to get information and recommend an outcome.
+                </p>
+              </div>
+            `;
           } finally {
-            fetchCDSBtn.disabled = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("pointer-events-none", "opacity-50");
+
+            fetchDataBtn.disabled = false;
             fetchDataIcon.classList.remove("animate-spin");
             fetchDataBtnText.textContent = "Fetch";
-            socSubmissionSection.classList.remove("hidden");
           }
         });
       });
